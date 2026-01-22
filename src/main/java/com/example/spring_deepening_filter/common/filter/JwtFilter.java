@@ -1,5 +1,6 @@
 package com.example.spring_deepening_filter.common.filter;
 
+import com.example.spring_deepening_filter.common.enums.UserRoleEnum;
 import com.example.spring_deepening_filter.common.utils.JwtUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -31,14 +32,14 @@ public class JwtFilter extends OncePerRequestFilter{
             throws ServletException, IOException {
         //토큰을 발급 받는 로그인의 경우에는 토큰 검사를 하지 않아도 통과
         String requestURL = request.getRequestURI();
-        if (requestURL.equals("/api/user/login")) {
+        if (requestURL.equals("/api/login")) {
             filterChain.doFilter(request, response);
             return;
         }
         //너 토큰 있어 없어?
         String authorization = request.getHeader("Authorization");//Authorization에 토큰이 있으니까
 
-        if(authorization == null && authorization.startsWith("Bearer ")) {
+        if(authorization == null || !authorization.startsWith("Bearer ")) {
             log.info("JWT 토큰이 필요합니다.");
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "JWT 토큰이 필요합니다.");
             return;
@@ -55,10 +56,14 @@ public class JwtFilter extends OncePerRequestFilter{
 
         String username = jwtUtil.extractUsername(jwt);
 
+        String auth = jwtUtil.extractRole(jwt);
+
+        UserRoleEnum userRoleEnum = UserRoleEnum.valueOf(auth);
+
         //JWT토큰에서 복호화한 데이터 저장하여 전달하기
 
         //request.setAttribute("username",username);->Spring Security 방식에 맞는 방법으로 수정
-        User user = new User(username, "", List.of());//Spring Security에서 사용하는 User객체를 import
+        User user = new User(username, "", List.of(userRoleEnum::getRole));//Spring Security에서 사용하는 User객체를 import
 
         //인가처리
         //config.SecurityConfig에서 SecurityContextHolderAwareRequestFilter필요한 정보를 아래 코드가 넣어줌으로 인증 구현및 에러 해결

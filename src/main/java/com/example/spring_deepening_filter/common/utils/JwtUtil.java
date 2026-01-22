@@ -1,5 +1,6 @@
 package com.example.spring_deepening_filter.common.utils;
 
+import com.example.spring_deepening_filter.common.enums.UserRoleEnum;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.JwtParser;
@@ -36,11 +37,12 @@ public class JwtUtil {
                 .build();
     }
     // 토큰 생성
-    public String generateToken(String username) {
+    public String generateToken(String username, UserRoleEnum role) {
         Date now = new Date();
         return BEARER_PREFIX + Jwts.builder()//Jwts에 있는 builder()메서드를 통해 토큰을 생성
                 //아래는 builder() 토큰에 생성하는데 필요한 내용들
                 .claim("username", username)
+                .claim("auth", role)
                 .claim("email", "asdasdasd@sadasdsa.com")//.claim 하고 추가 하고 싶은 내용을 계속 추가할수있음
                 .issuedAt(now)//발행시간
                 .expiration(new Date(now.getTime() + TOKEN_TIME))//만료시간 (TOKEN_TIME)<-위에서 1시간으로 셋팅함
@@ -68,5 +70,8 @@ public class JwtUtil {
     }
     public String extractEmail(String token) {//이런식으로 특정값을 가져올때 메서드를 만들어 가져오면됨
         return extractAllClaims(token).get("email", String.class);
+    }
+    public String extractRole(String token) {
+        return extractAllClaims(token).get("auth", String.class);
     }
 }

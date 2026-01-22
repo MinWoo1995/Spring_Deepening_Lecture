@@ -8,6 +8,10 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -18,19 +22,24 @@ public class UserController {
 
     private final JwtUtil jwtUtil;
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/get")
-    public String getUserInfo(HttpServletRequest request) {
-        String username = (String) request.getAttribute("username");
-        log.info(username);
-        return username;
+    //SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities()));
+    //필터에서 삽입한 인증 정보안에 정보를 @AuthenticationPrincipal 어노테이션으로 가져올수 있다.
+    public String getUserInfo(@AuthenticationPrincipal User user) {
+        //String username = (String) request.getAttribute("username");
+        log.info(user.getUsername());
+        return user.getUsername();
     }
 
 
+    /*
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request){
         String token = jwtUtil.generateToken(request.getUsername());
         return ResponseEntity.ok(new LoginResponse(token));
     }
+     */
 
     @GetMapping("/validate")
     public ResponseEntity<Boolean> checkValidate(HttpServletRequest request) {
