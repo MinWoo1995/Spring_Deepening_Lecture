@@ -2,7 +2,9 @@ package com.example.spring_deepening_filter.user.controller;
 
 import com.example.spring_deepening_filter.common.utils.JwtUtil;
 import com.example.spring_deepening_filter.user.model.request.LoginRequest;
+import com.example.spring_deepening_filter.user.model.request.UpdateUserEmailRequest;
 import com.example.spring_deepening_filter.user.model.response.LoginResponse;
+import com.example.spring_deepening_filter.user.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 public class UserController {
 
     private final JwtUtil jwtUtil;
+    private final UserService userService;
 
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/get")
@@ -56,4 +59,12 @@ public class UserController {
         String uername = jwtUtil.extractUsername(jwt);
         return ResponseEntity.ok(uername);
     }
+
+    @PutMapping("/{username}/email")
+    public ResponseEntity<String> updateEmail(@PathVariable String username, @RequestBody UpdateUserEmailRequest request) {
+        userService.updateUserEmail(username, request.getEmail());
+        return ResponseEntity.ok("수정 완료");
+    }
+
+    //이메일을 수정하는것은 본인만 가능하다는 전제로~! 이기능을 인터셉터로 막아주는걸로
 }
