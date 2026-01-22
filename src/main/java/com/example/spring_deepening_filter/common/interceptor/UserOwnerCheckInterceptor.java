@@ -38,6 +38,8 @@ public class UserOwnerCheckInterceptor implements HandlerInterceptor {
             return false;
         }
 
+        log.info(" 2번 : Interceptor에서 controller 들어가기 전 마지막 권한 검사 실행");
+
         //5.일치하는 경우 접근 허용
         return true;
 

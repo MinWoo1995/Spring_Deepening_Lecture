@@ -3,12 +3,9 @@ package com.example.spring_deepening_filter.user.service;
 import com.example.spring_deepening_filter.common.entity.User;
 import com.example.spring_deepening_filter.common.utils.JwtUtil;
 import com.example.spring_deepening_filter.user.model.request.LoginRequest;
-import com.example.spring_deepening_filter.user.model.request.UpdateUserEmailRequest;
 import com.example.spring_deepening_filter.user.repository.UserRepository;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,6 +43,7 @@ public class UserService {
         );
         user.updateEmail(email);
         userRepository.save(user);
+        log.info(" 5번 : 서비스 레이어 메서드 실행 완료");
     }
 
 }

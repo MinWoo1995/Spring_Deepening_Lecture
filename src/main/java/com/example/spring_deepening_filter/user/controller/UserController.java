@@ -62,7 +62,9 @@ public class UserController {
 
     @PutMapping("/{username}/email")
     public ResponseEntity<String> updateEmail(@PathVariable String username, @RequestBody UpdateUserEmailRequest request) {
+        log.info(" 3번 : Interceptor 통과후  controller 로직 수행");
         userService.updateUserEmail(username, request.getEmail());
+        log.info(" 7번 : controller 수행 완료");
         return ResponseEntity.ok("수정 완료");
     }
 

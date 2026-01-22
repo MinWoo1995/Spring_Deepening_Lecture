@@ -69,7 +69,11 @@ public class JwtFilter extends OncePerRequestFilter{
         //config.SecurityConfig에서 SecurityContextHolderAwareRequestFilter필요한 정보를 아래 코드가 넣어줌으로 인증 구현및 에러 해결
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities()));
 
+        log.info(" 1번 : JwtFilter 인증 인가 성공 -> 다음단계로 넘어감");
+
         filterChain.doFilter(request,response);
+
+        log.info(" 8번 : JwtFilter 통과 완료 후 postman에 전달 끝");
 
     }
 }
