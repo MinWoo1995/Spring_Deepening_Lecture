@@ -1,6 +1,7 @@
 package com.example.spring_deepening_filter.user.controller;
 
 import com.example.spring_deepening_filter.common.utils.JwtUtil;
+import com.example.spring_deepening_filter.user.model.dto.UserDto;
 import com.example.spring_deepening_filter.user.model.request.LoginRequest;
 import com.example.spring_deepening_filter.user.model.request.UpdateUserEmailRequest;
 import com.example.spring_deepening_filter.user.model.response.LoginResponse;
@@ -69,4 +70,34 @@ public class UserController {
     }
 
     //이메일을 수정하는것은 본인만 가능하다는 전제로~! 이기능을 인터셉터로 막아주는걸로
+
+
+    //JPQL을 통한 CRUD 실습
+    //JPQL로 데이터 생성은 안함! 생성은 JPA 활용
+    //1.조회하기
+    //2.수정하기
+    //3.삭제하기
+
+    @GetMapping("{username}/jpql")
+    public ResponseEntity<UserDto> getUserByUsernameWithJpql(@PathVariable String  username) {
+        return ResponseEntity.ok(userService.getUserByUsername(username));
+
+    }
+    @PutMapping("/{username}/email/jpql")
+    public ResponseEntity<UserDto> updateEmailByjpql(@PathVariable String username, @RequestBody UpdateUserEmailRequest request) {
+
+        userService.updateUserEmailByJpql(username, request.getEmail());
+
+        return ResponseEntity.ok(userService.updateUserEmailByJpql(username,request.getEmail()));
+    }
+
+    @DeleteMapping("/{username}/jpql")
+    public ResponseEntity<String> deleteUserByjpql(@PathVariable String username) {
+
+        userService.deleteUserByJpql(username);
+
+        return ResponseEntity.ok("삭제 완료");
+    }
+
+
 }

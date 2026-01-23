@@ -44,7 +44,5 @@ public class TimeCheckAop {
     public void executionTime( ) throws Throwable {
         //메서드 실행전
         log.info(" 메서드 실행 전에만 수행됩니다.");
-
     }
-
 }

@@ -2,6 +2,7 @@ package com.example.spring_deepening_filter.user.service;
 
 import com.example.spring_deepening_filter.common.entity.User;
 import com.example.spring_deepening_filter.common.utils.JwtUtil;
+import com.example.spring_deepening_filter.user.model.dto.UserDto;
 import com.example.spring_deepening_filter.user.model.request.LoginRequest;
 import com.example.spring_deepening_filter.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -44,6 +45,30 @@ public class UserService {
         user.updateEmail(email);
         userRepository.save(user);
         log.info(" 5번 : 서비스 레이어 메서드 실행 완료");
+    }
+
+    @Transactional
+    public UserDto updateUserEmailByJpql(String username, String email) {
+        User user = userRepository.findByUsername(username).orElseThrow(
+                ()->new IllegalArgumentException("등록된 사용자가 없습니다.")
+        );
+        userRepository.updateUserEmailByEmail(username,email);
+
+        user.updateEmail(email);
+        return UserDto.from(user);
+    }
+
+    @Transactional
+    public UserDto getUserByUsername(String username) {
+        User user = userRepository.findByUsername(username).orElseThrow(
+                ()->new IllegalArgumentException("등록된 사용자가 없습니다.")
+        );
+        return UserDto.from(user);
+    }
+
+    @Transactional
+    public void deleteUserByJpql(String username) {
+        userRepository.deleteUserByJpql(username);
     }
 
 }
