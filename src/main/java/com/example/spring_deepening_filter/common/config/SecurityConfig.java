@@ -38,6 +38,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/normal/**").hasRole("NORMAL")//admin/아래 모든 URL은 ADMIN이라는 Role을 가지고 있어야한다
                         .requestMatchers("/api/user/**").permitAll()
                         .requestMatchers("/api/user/**").permitAll()
+                        .requestMatchers("/api/comment/**").permitAll()
                         .anyRequest().authenticated()//위에 URL을 제외하고 모두 인가를 허락해 줘라
                 )
                 .build();

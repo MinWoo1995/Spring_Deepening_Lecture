@@ -1,4 +1,4 @@
-package com.example.spring_deepening_filter.user.model.response;
+package com.example.spring_deepening_filter.domain.user.model.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

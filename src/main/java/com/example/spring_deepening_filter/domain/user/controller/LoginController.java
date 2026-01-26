@@ -1,9 +1,8 @@
-package com.example.spring_deepening_filter.user.controller;
+package com.example.spring_deepening_filter.domain.user.controller;
 
-import com.example.spring_deepening_filter.user.model.request.LoginRequest;
-import com.example.spring_deepening_filter.user.model.response.LoginResponse;
-import com.example.spring_deepening_filter.user.repository.UserRepository;
-import com.example.spring_deepening_filter.user.service.UserService;
+import com.example.spring_deepening_filter.domain.user.model.request.LoginRequest;
+import com.example.spring_deepening_filter.domain.user.model.response.LoginResponse;
+import com.example.spring_deepening_filter.domain.user.service.UserService;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

@@ -1,0 +1,10 @@
+GET http://localhost:8080/api/post/user/abc
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6IuyghOuvvOyasCIsImF1dGgiOiJBRE1JTiIsImVtYWlsIjoiYXNkYXNkYXNkQHNhZGFzZHNhLmNvbSIsImlhdCI6MTc2OTM5ODAzNSwiZXhwIjoxNzY5NDAxNjM1fQ.eDIErLIG-t21klbXZW1YgAbgesYGetdQLme7ml7VY3A
+###
+POST http://localhost:8080/api/post
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6IuyghOuvvOyasCIsImF1dGgiOiJBRE1JTiIsImVtYWlsIjoiYXNkYXNkYXNkQHNhZGFzZHNhLmNvbSIsImlhdCI6MTc2OTM5ODAzNSwiZXhwIjoxNzY5NDAxNjM1fQ.eDIErLIG-t21klbXZW1YgAbgesYGetdQLme7ml7VY3A
+Content-Type: application/json
+
+{
+  "content": "내가 만든 내세상이야"
+}

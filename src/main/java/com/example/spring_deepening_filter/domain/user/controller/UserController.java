@@ -1,20 +1,16 @@
-package com.example.spring_deepening_filter.user.controller;
+package com.example.spring_deepening_filter.domain.user.controller;
 
 import com.example.spring_deepening_filter.common.utils.JwtUtil;
-import com.example.spring_deepening_filter.user.model.dto.UserDto;
-import com.example.spring_deepening_filter.user.model.request.LoginRequest;
-import com.example.spring_deepening_filter.user.model.request.UpdateUserEmailRequest;
-import com.example.spring_deepening_filter.user.model.response.LoginResponse;
-import com.example.spring_deepening_filter.user.service.UserService;
+import com.example.spring_deepening_filter.domain.user.model.dto.UserDto;
+import com.example.spring_deepening_filter.domain.user.model.request.UpdateUserEmailRequest;
+import com.example.spring_deepening_filter.domain.user.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

@@ -15,7 +15,7 @@ public class TimeCheckAop {
     //2.언제 : 메서드 실행 전후로
     //3.어떻게 : executionTime 메서드 안의 내용을 실행 하겠다
     //메서드 실행 전후로 시간을 비교 분석하는 기능을 만들것
-    @Around("execution(* com.example.spring_deepening_filter.user.service.UserService.*(..))")//대상 지정
+    @Around("execution(* com.example.spring_deepening_filter.domain.user.service.UserService.*(..))")//대상 지정
     public Object executionTime(ProceedingJoinPoint joinPoint) throws Throwable {
         //메서드 실행전
         Long start = System.currentTimeMillis();
@@ -40,7 +40,7 @@ public class TimeCheckAop {
     //Controller에서 return 값 넘겨줌
     //jwtFilter 통과해서 postman으로 결과 전달
 
-    @Before("execution(* com.example.spring_deepening_filter.user.service.UserService.*(..))")//대상 지정
+    @Before("execution(* com.example.spring_deepening_filter.domain.user.service.UserService.*(..))")//대상 지정
     public void executionTime( ) throws Throwable {
         //메서드 실행전
         log.info(" 메서드 실행 전에만 수행됩니다.");

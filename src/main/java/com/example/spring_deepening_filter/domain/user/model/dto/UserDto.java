@@ -1,4 +1,4 @@
-package com.example.spring_deepening_filter.user.model.dto;
+package com.example.spring_deepening_filter.domain.user.model.dto;
 
 import com.example.spring_deepening_filter.common.entity.User;
 import com.example.spring_deepening_filter.common.enums.UserRoleEnum;

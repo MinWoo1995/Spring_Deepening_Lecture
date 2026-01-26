@@ -1,4 +1,4 @@
-package com.example.spring_deepening_filter.user.controller;
+package com.example.spring_deepening_filter.domain.user.controller;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

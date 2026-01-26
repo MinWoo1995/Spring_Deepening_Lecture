@@ -1,10 +1,10 @@
-package com.example.spring_deepening_filter.user.service;
+package com.example.spring_deepening_filter.domain.user.service;
 
 import com.example.spring_deepening_filter.common.entity.User;
 import com.example.spring_deepening_filter.common.utils.JwtUtil;
-import com.example.spring_deepening_filter.user.model.dto.UserDto;
-import com.example.spring_deepening_filter.user.model.request.LoginRequest;
-import com.example.spring_deepening_filter.user.repository.UserRepository;
+import com.example.spring_deepening_filter.domain.user.model.dto.UserDto;
+import com.example.spring_deepening_filter.domain.user.model.request.LoginRequest;
+import com.example.spring_deepening_filter.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;

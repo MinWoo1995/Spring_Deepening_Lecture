@@ -1,4 +1,4 @@
-package com.example.spring_deepening_filter.user.repository;
+package com.example.spring_deepening_filter.domain.user.repository;
 
 import com.example.spring_deepening_filter.common.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
